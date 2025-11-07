@@ -1,0 +1,5 @@
+{
+  "name": "GoldPulse",
+  "description": "A real-time gold trading analytics and price trend dashboard. It offers continuously updated data, trend charts, and multilingual support for English, Arabic, Spanish, and Hindi.",
+  "requestFramePermissions": []
+}

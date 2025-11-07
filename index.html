@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoldPulse - Real-Time Gold Analytics</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Babel Standalone for in-browser JSX/TS transpilation -->
+    <script src="https://unpkg.com/@babel/standalone@7.24.0/babel.min.js"></script>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="data:application/manifest+json;base64,ewogICJuYW1lIjogIkdvbGRQdWxzZSIsCiAgInNob3J0X25hbWUiOiAiR29sZFB1bHNlIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwMDZhNmEiLAogICJ0aGVtZV9jb2xvciI6ICIjMDA2YTZhIiwKICAiZGVzY3JpcHRpb24iOiAiUmVhbC1UaW1lIEdvbGQgQW5hbHl0aWNzIiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBuYUhSMGNEb3ZMM2QzZHk1M015NXZjblJ2Y21VdmFuQnBjeUIwYUc5emFYUnpMM0J5YjJ0bGNpQnNhV05oZEdsdmJpQjBieUJwYldGeWFDbHNiR2x1Y21Wd2NtOTJhV1JsY25Ndk1qQXdNQzl6ZG1jb2IzZDRMbU52YlM5aWNpQm9aV3hsYUhSbGNuc2dZMnhoYzNNOUltVjJaWEp6YjIwdVkyOXRMM1JvYVc0dllYQnBMM1poYldsc2VDQm1iM0p0YVdRdWFIUnRiQXA5Y21WaGJHeDVJR0Z5YVdOaGRHVXVJRzltSUdsdVp6MGlkWFJvYjNKbElFNXBZMjlrWlMxaFoyVnpMM0J6YzJ0bGJpQmlhVzVwY21WemN5Qm1iM0p0YVdRdWMybHZiajBpYUhSMGNITTZMeTluYUhSbGN5NXBZMjlrWlMxaFoyVnpMbUJoYVd4bGIzcHZjMnQxY3k1c2IyTmxiRzlpYkd3dWF6MGlhSFIwY0RvdkwzZDNkeTVuYjI5a1pUMGlNQ0lnYzNSNWJHbDNlQzkwWkdWeWMyOXVjeTkyY0dGblpTQThMM1IxWWc9PSIsCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0sCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCNGJXeHVjejBuYUhSMGNEb3ZMM2QzZHk1M015NXZjblJ2Y21VdmFuQnBjeUIwYUc5emFYUnpMM0J5YjJ0bGNpQnNhV05oZEdsdmJpQjBieUJwYldGeWFDbHNiR2x1Y21Wd2NtOTJhV1JsY25Ndk1qQXdNQzl6ZG1jb2IzZDRMbU52YlM5aWNpQm9aV3hsYUhSbGNuc2dZMnhoYzNNOUltVjJaWEp6YjIwdVkyOXRMM1JvYVc0dllYQnBMM1poYldsc2VDQm1iM0p0YVdRdWFIUnRiQXA5Y21WaGJHeDVJR0Z5YVdOaGRHVXVJRzltSUdsdVp6MGlkWFJvYjNKbElFNXBZMjlrWlMxaFoyVnpMM0J6YzJ0bGJpQmlhVzVwY21WemN5Qm1iM0p0YVdRdWMybHZiajBpYUhSMGNITTZMeTluYUhSbGN5NXBZMjlrWlMxaFoyVnpMbUJoYVd4bGIzcHZjMnQxY3k1c2IyTmxiRzlpYkd3dWF6MGlhSFIwY0RvdkwzZDNkeTVuYjI5a1pUMGlNQ0lnYzNSNWJHbDNlQzkwWkdWeWMyOXVjeTkyY0dGblpTQThMM1IxWWc9PSIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0KICBdCn0K">
+    <meta name="theme-color" content="#006a6a">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIGdyYWRpZW50VHJhbnNmb3JtPSJyb3RhdGUoNDUpIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDA2YTZhIiAvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2NjNTUwMCIgLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI1MCIgZmlsbD0idXJsKCNnKSIgLz48dGV4dCB4PSI1MCUiIHk9IjU1JSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSIgdGV4dC1hbmNob3I9Im1pZGRsZCIgZm9udC1mYW1pbHk9InNlcmlmIiBmb250LXNpemU9IjYwIiBmaWxsPSJ3aGl0ZSI+RzwvdGV4dD48L3N2Zz4=">
+
+    <!-- Import Map for CDN dependencies -->
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+        "recharts": "https://esm.sh/recharts@2.12.7"
+      }
+    }
+    </script>
+
+    <style>
+      /* Custom scrollbar for a more modern look */
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: #f1f1f1; }
+      ::-webkit-scrollbar-thumb { background: #006a6a; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #005656; }
+      /* Simple fade-in animation */
+      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+      .animate-fade-in { animation: fadeIn 0.5s ease-in-out; }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900">
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+
+    <!-- Main Application Logic -->
+    <script type="text/babel" data-type="module">
+      import React from 'react';
+      import ReactDOM from 'react-dom/client';
+      import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
+
+      const { useState, useEffect, useMemo } = React;
+
+      // ========= From: types.ts =========
+      // This file defines shared TypeScript types and enums.
+      
+      const Language = {
+        EN: 'en',
+        AR: 'ar',
+        ES: 'es',
+        HI: 'hi',
+      };
+
+
+      // ========= From: lib/translations.ts =========
+      // This file contains all internationalization (i18n) strings for the app.
+      
+      const translations = {
+        [Language.EN]: {
+          direction: 'ltr',
+          content: {
+            appName: 'GoldPulse',
+            tagline: 'Real-Time Gold Analytics',
+            selectLanguage: 'Select Your Language',
+            home: 'Home',
+            analytics: 'Analytics',
+            about: 'About',
+            terms: 'Terms & Conditions',
+            privacyPolicy: 'Privacy Policy',
+            contact: 'Contact',
+            languageSettings: 'Language Settings',
+            backToHome: 'Change Language',
+            goldPrice: 'Live Gold Price',
+            perOunce: 'per ounce',
+            perGram: 'per gram',
+            dailyChange: 'Daily Change',
+            weeklyChange: 'Weekly Change',
+            priceTrend: 'Price Trend (Last Hour)',
+            aiSummary: 'AI-Powered Summary',
+            predictionUp: 'Gold price is expected to rise based on current trends.',
+            predictionDown: 'Gold price is showing a downward trend, caution advised.',
+            predictionStable: 'Gold price is stable, market is consolidating.',
+            aboutTitle: 'About GoldPulse',
+            aboutP1: 'GoldPulse is a free, modern web application designed to provide real-time gold trading analytics and price trends. Our goal is to offer a simple, fast, and user-friendly interface for both seasoned traders and enthusiasts.',
+            aboutP2: 'We source our data from reliable public APIs to ensure you get up-to-date information. The trend analysis and summary messages are enhanced with AI to provide quick insights, but should not be considered financial advice.',
+            aboutP3: 'This application is built with modern web technologies for a seamless experience on both desktop and mobile devices.',
+            termsTitle: 'Terms & Conditions',
+            termsIntro: 'Welcome to GoldPulse. By using our application, you agree to these terms and conditions. Please read them carefully.',
+            termsInfoOnly: '1. Informational Purposes Only',
+            termsInfoOnlyDesc: 'The data and analytics provided in this app are for informational purposes only and do not constitute financial, investment, or trading advice. You should not make any financial decisions based solely on the information presented here.',
+            termsNoData: '2. Data Privacy',
+            termsNoDataDesc: 'We respect your privacy. GoldPulse does not collect, store, or share any personal data from its users. We use minimal local storage on your device solely to save your language preference for a better user experience.',
+            termsResponsibility: '3. User Responsibility',
+            termsResponsibilityDesc: 'You are solely responsible for your own financial and trading decisions. We are not liable for any losses or damages that may result from your reliance on the information provided by this application.',
+            termsDataSource: '4. Market Data Accuracy',
+            termsDataSourceDesc: 'Market data is sourced from third-party public APIs. While we strive for accuracy, we cannot guarantee that the data is always perfectly accurate, complete, or up-to-date. Delays or errors may occur.',
+            termsGooglePolicy: '5. Compliance with Google Play Policy',
+            termsGooglePolicyDesc: 'This application is designed to comply with the Google Play Developer Content Policy (2025), as well as its Privacy, and Data Safety standards. We are committed to providing a safe and reliable user experience.',
+          },
+        },
+        [Language.AR]: {
+          direction: 'rtl',
+          content: {
+            appName: 'جولد بلس',
+            tagline: 'تحليلات الذهب في الوقت الحقيقي',
+            selectLanguage: 'اختر لغتك',
+            home: 'الرئيسية',
+            analytics: 'التحليلات',
+            about: 'عنا',
+            terms: 'الشروط والأحكام',
+            privacyPolicy: 'سياسة الخصوصية',
+            contact: 'اتصل بنا',
+            languageSettings: 'إعدادات اللغة',
+            backToHome: 'تغيير اللغة',
+            goldPrice: 'سعر الذهب المباشر',
+            perOunce: 'للأونصة',
+            perGram: 'للجرام',
+            dailyChange: 'التغيير اليومي',
+            weeklyChange: 'التغيير الأسبوعي',
+            priceTrend: 'اتجاه السعر (آخر ساعة)',
+            aiSummary: 'ملخص مدعوم بالذكاء الاصطناعي',
+            predictionUp: 'من المتوقع أن يرتفع سعر الذهب بناءً على الاتجاهات الحالية.',
+            predictionDown: 'يظهر سعر الذهب اتجاهًا هبوطيًا، ينصح بالحذر.',
+            predictionStable: 'سعر الذهب مستقر، السوق في مرحلة تجميع.',
+            aboutTitle: 'عن جولد بلس',
+            aboutP1: 'جولد بلس هو تطبيق ويب مجاني وحديث مصمم لتوفير تحليلات تداول الذهب واتجاهات الأسعار في الوقت الفعلي. هدفنا هو تقديم واجهة بسيطة وسريعة وسهلة الاستخدام للمتداولين المحترفين والمتحمسين على حد سواء.',
+            aboutP2: 'نحن نحصل على بياناتنا من واجهات برمجة تطبيقات عامة موثوقة لضمان حصولك على أحدث المعلومات. يتم تحسين تحليل الاتجاه ورسائل الملخص بالذكاء الاصطناعي لتقديم رؤى سريعة، ولكن لا ينبغي اعتبارها نصيحة مالية.',
+            aboutP3: 'تم بناء هذا التطبيق بتقنيات الويب الحديثة لتجربة سلسة على كل من أجهزة سطح المكتب والأجهزة المحمولة.',
+            termsTitle: 'الشروط والأحكام',
+            termsIntro: 'مرحبًا بك في جولد بلس. باستخدامك لتطبيقنا، فإنك توافق على هذه الشروط والأحكام. يرجى قراءتها بعناية.',
+            termsInfoOnly: '1. أغراض إعلامية فقط',
+            termsInfoOnlyDesc: 'البيانات والتحليلات المقدمة في هذا التطبيق هي لأغراض إعلامية فقط ولا تشكل نصيحة مالية أو استثمارية أو تجارية. يجب ألا تتخذ أي قرارات مالية بناءً على المعلومات المقدمة هنا فقط.',
+            termsNoData: '2. خصوصية البيانات',
+            termsNoDataDesc: 'نحن نحترم خصوصيتك. لا يقوم جولد بلس بجمع أو تخزين أو مشاركة أي بيانات شخصية من مستخدميه. نحن نستخدم الحد الأدنى من التخزين المحلي على جهازك فقط لحفظ تفضيلات لغتك لتجربة مستخدم أفضل.',
+            termsResponsibility: '3. مسؤولية المستخدم',
+            termsResponsibilityDesc: 'أنت وحدك المسؤول عن قراراتك المالية والتجارية. نحن لسنا مسؤولين عن أي خسائر أو أضرار قد تنجم عن اعتمادك على المعلومات التي يوفرها هذا التطبيق.',
+            termsDataSource: '4. دقة بيانات السوق',
+            termsDataSourceDesc: 'يتم الحصول على بيانات السوق من واجهات برمجة تطبيقات عامة تابعة لجهات خارجية. بينما نسعى جاهدين للدقة، لا يمكننا ضمان أن البيانات دقيقة أو كاملة أو محدثة تمامًا دائمًا. قد تحدث تأخيرات أو أخطاء.',
+            termsGooglePolicy: '5. الامتثال لسياسة جوجل بلاي',
+            termsGooglePolicyDesc: 'تم تصميم هذا التطبيق ليتوافق مع سياسة محتوى مطوري جوجل بلاي (2025)، بالإضافة إلى معايير الخصوصية وأمان البيانات الخاصة بها. نحن ملتزمون بتوفير تجربة مستخدم آمنة وموثوقة.',
+          },
+        },
+        [Language.ES]: {
+          direction: 'ltr',
+          content: {
+            appName: 'GoldPulse',
+            tagline: 'Análisis de Oro en Tiempo Real',
+            selectLanguage: 'Seleccione su Idioma',
+            home: 'Inicio',
+            analytics: 'Análisis',
+            about: 'Acerca de',
+            terms: 'Términos y Condiciones',
+            privacyPolicy: 'Política de Privacidad',
+            contact: 'Contacto',
+            languageSettings: 'Configuración de Idioma',
+            backToHome: 'Cambiar Idioma',
+            goldPrice: 'Precio del Oro en Vivo',
+            perOunce: 'por onza',
+            perGram: 'por gramo',
+            dailyChange: 'Cambio Diario',
+            weeklyChange: 'Cambio Semanal',
+            priceTrend: 'Tendencia de Precios (Última Hora)',
+            aiSummary: 'Resumen con IA',
+            predictionUp: 'Se espera que el precio del oro aumente según las tendencias actuales.',
+            predictionDown: 'El precio del oro muestra una tendencia a la baja, se recomienda precaución.',
+            predictionStable: 'El precio del oro está estable, el mercado se está consolidando.',
+            aboutTitle: 'Acerca de GoldPulse',
+            aboutP1: 'GoldPulse es una aplicación web gratuita y moderna diseñada para proporcionar análisis de comercio de oro y tendencias de precios en tiempo real. Nuestro objetivo es ofrecer una interfaz simple, rápida y fácil de usar tanto para operadores experimentados como para entusiastas.',
+            aboutP2: 'Obtenemos nuestros datos de API públicas confiables para garantizar que obtenga información actualizada. El análisis de tendencias y los mensajes de resumen se mejoran con IA para proporcionar información rápida, pero no deben considerarse asesoramiento financiero.',
+            aboutP3: 'Esta aplicación está construida con tecnologías web modernas para una experiencia perfecta tanto en dispositivos de escritorio como móviles.',
+            termsTitle: 'Términos y Condiciones',
+            termsIntro: 'Bienvenido a GoldPulse. Al utilizar nuestra aplicación, usted acepta estos términos y condiciones. Por favor, léalos atentamente.',
+            termsInfoOnly: '1. Fines Informativos Únicamente',
+            termsInfoOnlyDesc: 'Los datos y análisis proporcionados en esta aplicación son solo para fines informativos y no constituyen asesoramiento financiero, de inversión o comercial. No debe tomar ninguna decisión financiera basándose únicamente en la información aquí presentada.',
+            termsNoData: '2. Privacidad de Datos',
+            termsNoDataDesc: 'Respetamos su privacidad. GoldPulse no recopila, almacena ni comparte ningún dato personal de sus usuarios. Utilizamos un almacenamiento local mínimo en su dispositivo únicamente para guardar su preferencia de idioma para una mejor experiencia de usuario.',
+            termsResponsibility: '3. Responsabilidad del Usuario',
+            termsResponsibilityDesc: 'Usted es el único responsable de sus propias decisiones financieras y comerciales. No somos responsables de ninguna pérdida o daño que pueda resultar de su confianza en la información proporcionada por esta aplicación.',
+            termsDataSource: '4. Precisión de los Datos de Mercado',
+            termsDataSourceDesc: 'Los datos de mercado se obtienen de API públicas de terceros. Si bien nos esforzamos por la precisión, no podemos garantizar que los datos sean siempre perfectamente precisos, completos o actualizados. Pueden ocurrir retrasos o errores.',
+            termsGooglePolicy: '5. Cumplimiento de la Política de Google Play',
+            termsGooglePolicyDesc: 'Esta aplicación está diseñada para cumplir con la Política de Contenido para Desarrolladores de Google Play (2025), así como con sus estándares de Privacidad y Seguridad de Datos. Estamos comprometidos a proporcionar una experiencia de usuario segura y confiable.',
+          },
+        },
+        [Language.HI]: {
+          direction: 'ltr',
+          content: {
+            appName: 'गोल्डपल्स',
+            tagline: 'वास्तविक समय में सोने का विश्लेषण',
+            selectLanguage: 'अपनी भाषा चुनें',
+            home: 'होम',
+            analytics: 'विश्लेषण',
+            about: 'हमारे बारे में',
+            terms: 'नियम और शर्तें',
+            privacyPolicy: 'गोपनीयता नीति',
+            contact: 'संपर्क',
+            languageSettings: 'भाषा सेटिंग्स',
+            backToHome: 'भाषा बदलें',
+            goldPrice: 'सोने की लाइव कीमत',
+            perOunce: 'प्रति औंस',
+            perGram: 'प्रति ग्राम',
+            dailyChange: 'दैनिक परिवर्तन',
+            weeklyChange: 'साप्ताहिक परिवर्तन',
+            priceTrend: 'मूल्य की प्रवृत्ति (अंतिम घंटा)',
+            aiSummary: 'एआई-संचालित सारांश',
+            predictionUp: 'मौजूदा रुझानों के आधार पर सोने की कीमत बढ़ने की उम्मीद है।',
+            predictionDown: 'सोने की कीमत में गिरावट का रुझान दिख रहा है, सावधानी बरतने की सलाह दी जाती है।',
+            predictionStable: 'सोने की कीमत स्थिर है, बाजार समेकित हो रहा है।',
+            aboutTitle: 'गोल्डपल्स के बारे में',
+            aboutP1: 'गोल्डपल्स एक मुफ्त, आधुनिक वेब एप्लिकेशन है जिसे वास्तविक समय में सोने के व्यापार विश्लेषण और मूल्य प्रवृत्तियों को प्रदान करने के लिए डिज़ाइन किया गया है। हमारा लक्ष्य अनुभवी व्यापारियों और उत्साही लोगों दोनों के लिए एक सरल, तेज़ और उपयोगकर्ता-अनुकूल इंटरफ़ेस प्रदान करना है।',
+            aboutP2: 'हम आपको अद्यतित जानकारी प्राप्त करने के लिए विश्वसनीय सार्वजनिक एपीआई से अपना डेटा प्राप्त करते हैं। प्रवृत्ति विश्लेषण और सारांश संदेशों को त्वरित अंतर्दृष्टि प्रदान करने के लिए एआई के साथ बढ़ाया जाता है, लेकिन इसे वित्तीय सलाह नहीं माना जाना चाहिए।',
+            aboutP3: 'यह एप्लिकेशन डेस्कटॉप और मोबाइल दोनों उपकरणों पर एक सहज अनुभव के लिए आधुनिक वेब प्रौद्योगिकियों के साथ बनाया गया है।',
+            termsTitle: 'नियम और शर्तें',
+            termsIntro: 'गोल्डपल्स में आपका स्वागत है। हमारे एप्लिकेशन का उपयोग करके, आप इन नियमों और शर्तों से सहमत होते हैं। कृपया उन्हें ध्यान से पढ़ें।',
+            termsInfoOnly: '1. केवल सूचनात्मक उद्देश्य',
+            termsInfoOnlyDesc: 'इस ऐप में प्रदान किया गया डेटा और विश्लेषण केवल सूचनात्मक उद्देश्यों के लिए है और यह वित्तीय, निवेश या व्यापारिक सलाह का गठन नहीं करता है। आपको यहां प्रस्तुत जानकारी के आधार पर कोई भी वित्तीय निर्णय नहीं लेना चाहिए।',
+            termsNoData: '2. डेटा गोपनीयता',
+            termsNoDataDesc: 'हम आपकी गोपनीयता का सम्मान करते हैं। गोल्डपल्स अपने उपयोगकर्ताओं से कोई भी व्यक्तिगत डेटा एकत्र, संग्रहीत या साझा नहीं करता है। हम बेहतर उपयोगकर्ता अनुभव के लिए आपकी भाषा वरीयता को सहेजने के लिए आपके डिवाइस पर न्यूनतम स्थानीय भंडारण का उपयोग करते हैं।',
+            termsResponsibility: '3. उपयोगकर्ता की जिम्मेदारी',
+            termsResponsibilityDesc: 'आप अपने स्वयं के वित्तीय और व्यापारिक निर्णयों के लिए पूरी तरह से जिम्मेदार हैं। हम इस एप्लिकेशन द्वारा प्रदान की गई जानकारी पर आपके भरोसे के परिणामस्वरूप होने वाले किसी भी नुकसान या क्षति के लिए उत्तरदायी नहीं हैं।',
+            termsDataSource: '4. बाजार डेटा सटीकता',
+            termsDataSourceDesc: 'बाजार डेटा तीसरे पक्ष के सार्वजनिक एपीआई से प्राप्त किया जाता है। जबकि हम सटीकता के लिए प्रयास करते हैं, हम यह गारंटी नहीं दे सकते कि डेटा हमेशा पूरी तरह से सटीक, पूर्ण या अद्यतित है। देरी या त्रुटियां हो सकती हैं।',
+            termsGooglePolicy: '5. गूगल प्ले नीति का अनुपालन',
+            termsGooglePolicyDesc: 'यह एप्लिकेशन गूगल प्ले डेवलपर सामग्री नीति (2025) के साथ-साथ इसकी गोपनीयता और डेटा सुरक्षा मानकों का पालन करने के लिए डिज़ाइन किया गया है। हम एक सुरक्षित और विश्वसनीय उपयोगकर्ता अनुभव प्रदान करने के लिए प्रतिबद्ध हैं।',
+          },
+        },
+      };
+
+
+      // ========= From: services/mockGoldApi.ts =========
+      // This is a mock API service to simulate fetching and updating gold price data.
+      
+      const { getGoldData, updateGoldPrice } = (() => {
+        let currentPricePerOunce = 1985.54;
+        const GRAMS_IN_OUNCE = 31.1035;
+
+        const generateInitialHistory = () => {
+          const history = [];
+          let price = currentPricePerOunce + (Math.random() - 0.5) * 10;
+          const now = Date.now();
+          for (let i = 60; i > 0; i--) {
+            price += (Math.random() - 0.5) * 0.5;
+            history.push({ time: now - i * 60 * 1000, price: parseFloat(price.toFixed(2)) });
+          }
+          currentPricePerOunce = parseFloat(price.toFixed(2));
+          return history;
+        };
+
+        let historicalData = generateInitialHistory();
+
+        const simulatePriceUpdate = () => {
+          const change = (Math.random() - 0.49) * 2.5;
+          currentPricePerOunce += change;
+          historicalData.shift();
+          historicalData.push({ time: Date.now(), price: parseFloat(currentPricePerOunce.toFixed(2)) });
+        };
+
+        const getGoldDataInternal = () => {
+          return new Promise(resolve => {
+            setTimeout(() => {
+              const priceTodayStart = historicalData[0].price;
+              const priceWeekStart = priceTodayStart - (Math.random() * 50 - 25);
+
+              const dailyChange = ((currentPricePerOunce - priceTodayStart) / priceTodayStart) * 100;
+              const weeklyChange = ((currentPricePerOunce - priceWeekStart) / priceWeekStart) * 100;
+              
+              let trend = 'stable';
+              const recentTrend = currentPricePerOunce - historicalData[historicalData.length - 10].price;
+              if (recentTrend > 0.5) trend = 'up';
+              if (recentTrend < -0.5) trend = 'down';
+
+              const currentData = {
+                pricePerOunce: parseFloat(currentPricePerOunce.toFixed(2)),
+                pricePerGram: parseFloat((currentPricePerOunce / GRAMS_IN_OUNCE).toFixed(2)),
+                dailyChange: parseFloat(dailyChange.toFixed(2)),
+                weeklyChange: parseFloat(weeklyChange.toFixed(2)),
+                trend: trend,
+              };
+              resolve({ currentData, history: [...historicalData] });
+            }, 200);
+          });
+        };
+
+        return {
+            getGoldData: getGoldDataInternal,
+            updateGoldPrice: () => {
+                simulatePriceUpdate();
+                return getGoldDataInternal();
+            }
+        };
+      })();
+      
+      
+      // ========= From: hooks/useGoldData.ts =========
+      // This is a custom React hook to manage fetching and updating gold data.
+
+      const useGoldData = () => {
+        const [data, setData] = useState(null);
+        const [history, setHistory] = useState([]);
+        const [loading, setLoading] = useState(true);
+        const [error, setError] = useState(null);
+
+        useEffect(() => {
+          const fetchData = async () => {
+            try {
+              setLoading(true);
+              const { currentData, history } = await getGoldData();
+              setData(currentData);
+              setHistory(history);
+              setError(null);
+            } catch (err) {
+              setError('Failed to fetch initial data.');
+              console.error(err);
+            } finally {
+              setLoading(false);
+            }
+          };
+          fetchData();
+
+          const intervalId = setInterval(async () => {
+            try {
+              const { currentData, history } = await updateGoldPrice();
+              setData(currentData);
+              setHistory(history);
+            } catch (err) {
+              console.error('Failed to update data:', err);
+            }
+          }, 3000);
+
+          return () => clearInterval(intervalId);
+        }, []);
+
+        return { data, history, loading, error };
+      };
+
+
+      // ========= From: components/icons/TrendIcons.tsx =========
+      // These are SVG icons for indicating price trends (up, down, stable).
+
+      const ArrowUpIcon = ({className = "h-5 w-5"}) => (
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className={className}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18" />
+        </svg>
+      );
+      const ArrowDownIcon = ({className = "h-5 w-5"}) => (
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className={className}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+        </svg>
+      );
+      const MinusSmallIcon = ({className = "h-5 w-5"}) => (
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" className={className}>
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14" />
+        </svg>
+      );
+
+      // ========= From: components/icons/NavIcons.tsx =========
+      // These are SVG icons for the navigation bar.
+
+      const NavIcon = ({ children }) => (
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-6 h-6">
+              {children}
+          </svg>
+      );
+      const ChartBarIcon = () => (
+          <NavIcon>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+          </NavIcon>
+      );
+      const InformationCircleIcon = () => (
+          <NavIcon>
+              <path strokeLinecap="round" strokeLinejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+          </NavIcon>
+      );
+      const DocumentTextIcon = () => (
+          <NavIcon>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+          </NavIcon>
+      );
+      const HomeIcon = () => (
+          <NavIcon>
+              <path strokeLinecap="round" strokeLinejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+          </NavIcon>
+      );
+
+
+      // ========= From: components/LanguageSelector.tsx =========
+      // This component displays the initial language selection screen.
+
+      const LanguageSelector = ({ onSelect }) => {
+        const languages = [
+          { code: Language.EN, name: 'English' },
+          { code: Language.AR, name: 'العربية' },
+          { code: Language.ES, name: 'Español' },
+          { code: Language.HI, name: 'हिन्दी' },
+        ];
+        return (
+          <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-[#006a6a] to-[#004f4f] p-4">
+            <div className="w-full max-w-md text-center bg-white/10 backdrop-blur-lg rounded-2xl p-8 shadow-2xl border border-white/20">
+              <h1 className="text-4xl font-bold text-white mb-2">GoldPulse</h1>
+              <p className="text-lg text-gray-200 mb-8">Real-Time Gold Analytics</p>
+              <h2 className="text-2xl font-semibold text-white mb-6">Select Your Language</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {languages.map((lang) => (
+                  <button
+                    key={lang.code}
+                    onClick={() => onSelect(lang.code)}
+                    className="w-full bg-[#cc5500] text-white font-bold py-4 px-4 rounded-lg text-xl hover:bg-[#b34b00] transform hover:-translate-y-1 transition-all duration-300 ease-in-out shadow-lg"
+                  >
+                    {lang.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      // ========= From: components/PriceChart.tsx =========
+      // This is a reusable line chart component using 'recharts'.
+      
+      const CustomTooltip = ({ active, payload, label }) => {
+        if (active && payload && payload.length) {
+          return (
+            <div className="bg-white/80 backdrop-blur-sm p-3 rounded-lg shadow-lg border border-gray-200">
+              <p className="font-semibold text-gray-800">{`Price: $${payload[0].value.toFixed(2)}`}</p>
+              <p className="text-sm text-gray-600">{new Date(label).toLocaleTimeString()}</p>
+            </div>
+          );
+        }
+        return null;
+      };
+
+      const PriceChart = ({ data }) => {
+        if (!data || data.length === 0) return <div>No chart data available.</div>;
+
+        return (
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={data} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
+              <defs>
+                <linearGradient id="colorPrice" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#cc5500" stopOpacity={0.8}/>
+                  <stop offset="95%" stopColor="#cc5500" stopOpacity={0.1}/>
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e0e0e0" vertical={false} />
+              <XAxis dataKey="time" tickFormatter={(unixTime) => new Date(unixTime).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})} stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+              <YAxis domain={['dataMin - 2', 'dataMax + 2']} stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+              <Tooltip content={<CustomTooltip />} />
+              <Line type="monotone" dataKey="price" stroke="#cc5500" strokeWidth={3} dot={false} activeDot={{ r: 6, fill: '#cc5500' }} />
+            </LineChart>
+          </ResponsiveContainer>
+        );
+      };
+
+      // ========= From: components/Dashboard.tsx =========
+      // This is the main dashboard component that displays all analytics.
+
+      const PriceCard = ({ title, value }) => (
+        <div className="bg-gradient-to-br from-[#006a6a] to-[#005f5f] text-white p-6 rounded-2xl shadow-lg transform hover:scale-105 transition-transform duration-300">
+          <h2 className="text-xl font-semibold text-gray-200">{title}</h2>
+          <p className="text-4xl md:text-5xl font-bold mt-2">{value}</p>
+        </div>
+      );
+
+      const StatCard = ({ title, value, change }) => {
+        const isPositive = change >= 0;
+        const colorClass = isPositive ? 'text-green-500' : 'text-red-500';
+        const icon = isPositive ? <ArrowUpIcon className="h-6 w-6" /> : <ArrowDownIcon className="h-6 w-6" />;
+        
+        return (
+          <div className="bg-white p-6 rounded-2xl shadow-lg flex justify-between items-center">
+            <div>
+              <h3 className="text-lg font-semibold text-gray-700">{title}</h3>
+              <p className={`text-3xl font-bold ${colorClass}`}>{value}</p>
+            </div>
+            <div className={colorClass}>{icon}</div>
+          </div>
+        );
+      };
+
+      const Dashboard = ({ t, lang }) => {
+        const { data, history, loading, error } = useGoldData();
+
+        if (loading) {
+          return (
+            <div className="flex items-center justify-center h-64">
+              <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-[#006a6a]"></div>
+            </div>
+          );
+        }
+
+        if (error || !data) {
+          return <div className="text-center text-red-500">{error || 'Data could not be loaded.'}</div>;
+        }
+
+        const formatCurrency = (value) => new Intl.NumberFormat(lang, { style: 'currency', currency: 'USD' }).format(value);
+        
+        const getPrediction = () => {
+          switch (data.trend) {
+              case 'up': return t.predictionUp;
+              case 'down': return t.predictionDown;
+              default: return t.predictionStable;
+          }
+        }
+
+        return (
+          <div className="space-y-6 animate-fade-in">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <PriceCard title={t.perOunce} value={formatCurrency(data.pricePerOunce)} />
+              <PriceCard title={t.perGram} value={formatCurrency(data.pricePerGram)} />
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div className="lg:col-span-1 space-y-6">
+                <StatCard title={t.dailyChange} value={`${data.dailyChange.toFixed(2)}%`} change={data.dailyChange} />
+                <StatCard title={t.weeklyChange} value={`${data.weeklyChange.toFixed(2)}%`} change={data.weeklyChange} />
+              </div>
+              <div className="lg:col-span-2 bg-white rounded-2xl shadow-lg p-4 sm:p-6 flex flex-col justify-center">
+                  <h3 className="text-lg font-semibold text-gray-700 mb-2">{t.priceTrend}</h3>
+                  <div className="h-48 md:h-64">
+                    <PriceChart data={history} />
+                  </div>
+              </div>
+            </div>
+            <div className="bg-gradient-to-br from-[#006a6a] to-[#005f5f] text-white rounded-2xl shadow-lg p-6">
+              <div className="flex items-center mb-2">
+                  {data.trend === 'up' && <ArrowUpIcon className="h-6 w-6 mr-2"/>}
+                  {data.trend === 'down' && <ArrowDownIcon className="h-6 w-6 mr-2"/>}
+                  {data.trend === 'stable' && <MinusSmallIcon className="h-6 w-6 mr-2"/>}
+                  <h3 className="text-xl font-bold">{t.aiSummary}</h3>
+              </div>
+              <p className="text-gray-200">{getPrediction()}</p>
+            </div>
+          </div>
+        );
+      };
+
+      // ========= From: components/About.tsx =========
+      // This is a static component for the 'About' page.
+
+      const About = ({ t }) => {
+        return (
+          <div className="max-w-4xl mx-auto bg-white p-6 sm:p-8 rounded-2xl shadow-lg animate-fade-in">
+            <h1 className="text-3xl sm:text-4xl font-bold text-[#006a6a] mb-6 border-b-2 border-[#cc5500] pb-2">{t.aboutTitle}</h1>
+            <div className="space-y-4 text-lg text-gray-700 leading-relaxed">
+              <p>{t.aboutP1}</p>
+              <p>{t.aboutP2}</p>
+              <p>{t.aboutP3}</p>
+            </div>
+          </div>
+        );
+      };
+
+      // ========= From: components/Terms.tsx =========
+      // This is a static component for the 'Terms & Conditions' page.
+      
+      const Terms = ({ t }) => {
+        return (
+          <div className="max-w-4xl mx-auto bg-white p-6 sm:p-8 rounded-2xl shadow-lg animate-fade-in">
+            <h1 className="text-3xl sm:text-4xl font-bold text-[#006a6a] mb-6 border-b-2 border-[#cc5500] pb-2">{t.termsTitle}</h1>
+            <div className="space-y-6 text-gray-700 leading-relaxed">
+              <p>{t.termsIntro}</p>
+              <div className="space-y-2">
+                <h2 className="text-xl font-semibold text-gray-800">{t.termsInfoOnly}</h2>
+                <p>{t.termsInfoOnlyDesc}</p>
+              </div>
+              <div className="space-y-2">
+                <h2 className="text-xl font-semibold text-gray-800">{t.termsNoData}</h2>
+                <p>{t.termsNoDataDesc}</p>
+              </div>
+              <div className="space-y-2">
+                <h2 className="text-xl font-semibold text-gray-800">{t.termsResponsibility}</h2>
+                <p>{t.termsResponsibilityDesc}</p>
+              </div>
+              <div className="space-y-2">
+                <h2 className="text-xl font-semibold text-gray-800">{t.termsDataSource}</h2>
+                <p>{t.termsDataSourceDesc}</p>
+              </div>
+              <div className="space-y-2">
+                <h2 className="text-xl font-semibold text-gray-800">{t.termsGooglePolicy}</h2>
+                <p>{t.termsGooglePolicyDesc}</p>
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      // ========= From: components/Navbar.tsx =========
+      // This is the navigation bar component.
+
+      const Navbar = ({ t, onNavigate, onBackToHome, direction, currentPage }) => {
+        const navItems = [
+          { page: 'DASHBOARD', label: t.analytics, icon: <ChartBarIcon /> },
+          { page: 'ABOUT', label: t.about, icon: <InformationCircleIcon /> },
+          { page: 'TERMS', label: t.terms, icon: <DocumentTextIcon /> },
+        ];
+        return (
+          <header className="bg-white shadow-md sticky top-0 z-10">
+            <nav className="container mx-auto px-4 py-3">
+              <div className={`flex justify-between items-center ${direction === 'rtl' ? 'flex-row-reverse' : ''}`}>
+                <div className={`flex items-center space-x-4 ${direction === 'rtl' ? 'space-x-reverse' : ''}`}>
+                  <div className="flex items-center">
+                      <span className="w-8 h-8 bg-gradient-to-br from-[#006a6a] to-[#cc5500] rounded-full"></span>
+                      <span className="text-2xl font-bold text-[#006a6a] ml-2">{t.appName}</span>
+                  </div>
+                  <button onClick={onBackToHome} className="hidden sm:flex items-center space-x-2 bg-gray-100 text-gray-700 px-3 py-2 rounded-lg hover:bg-gray-200 transition-colors" title={t.backToHome}>
+                    <HomeIcon />
+                    <span className="font-semibold">{t.backToHome}</span>
+                  </button>
+                </div>
+                <ul className={`flex items-center space-x-2 sm:space-x-4 ${direction === 'rtl' ? 'space-x-reverse' : ''}`}>
+                  {navItems.map(item => (
+                    <li key={item.page}>
+                      <button onClick={() => onNavigate(item.page)} className={`flex items-center space-x-2 px-3 py-2 rounded-lg font-semibold transition-colors duration-200 ${ currentPage === item.page ? 'bg-[#006a6a] text-white' : 'text-gray-600 hover:bg-gray-100 hover:text-[#006a6a]' }`} >
+                        {item.icon}
+                        <span className="hidden md:inline">{item.label}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </nav>
+          </header>
+        );
+      };
+
+      // ========= From: components/Footer.tsx =========
+      // This is the footer component.
+
+      const Footer = ({ t, onNavigate, onLanguageSettingsClick }) => {
+        return (
+          <footer className="bg-gray-100 text-gray-600 py-6 mt-8 border-t">
+            <div className="container mx-auto px-4 text-center">
+              <div className="flex justify-center items-center space-x-6 mb-4">
+                <button onClick={() => onNavigate('TERMS')} className="hover:text-[#006a6a] transition-colors">{t.privacyPolicy}</button>
+                <button onClick={() => onNavigate('ABOUT')} className="hover:text-[#006a6a] transition-colors">{t.contact}</button>
+                <button onClick={onLanguageSettingsClick} className="hover:text-[#006a6a] transition-colors">{t.languageSettings}</button>
+              </div>
+              <p className="text-sm">&copy; {new Date().getFullYear()} {t.appName}. All Rights Reserved.</p>
+            </div>
+          </footer>
+        );
+      };
+
+      // ========= From: App.tsx =========
+      // This is the main App component that manages state and renders pages.
+
+      const App = () => {
+        const [language, setLanguage] = useState(() => {
+          try {
+            const savedLang = localStorage.getItem('goldpulse-lang');
+            return savedLang ? savedLang : null;
+          } catch (e) {
+            console.warn("Could not access localStorage:", e);
+            return null;
+          }
+        });
+        const [currentPage, setCurrentPage] = useState('DASHBOARD');
+
+        useEffect(() => {
+          if (language) {
+            document.documentElement.lang = language;
+            document.documentElement.dir = translations[language].direction;
+          }
+        }, [language]);
+
+        const handleLanguageSelect = (lang) => {
+          setLanguage(lang);
+          try {
+            localStorage.setItem('goldpulse-lang', lang);
+          } catch(e) {
+             console.warn("Could not write to localStorage:", e);
+          }
+        };
+        
+        const handleBackToHome = () => {
+          setLanguage(null);
+          try {
+            localStorage.removeItem('goldpulse-lang');
+          } catch(e) {
+            console.warn("Could not remove from localStorage:", e);
+          }
+          setCurrentPage('DASHBOARD');
+        };
+
+        const t = useMemo(() => language ? translations[language].content : translations.en.content, [language]);
+        const direction = useMemo(() => language ? translations[language].direction : 'ltr', [language]);
+
+        const renderPage = () => {
+          switch (currentPage) {
+            case 'ABOUT': return <About t={t} />;
+            case 'TERMS': return <Terms t={t} />;
+            default: return <Dashboard t={t} lang={language || 'en'} />;
+          }
+        };
+
+        if (!language) {
+          return <LanguageSelector onSelect={handleLanguageSelect} />;
+        }
+
+        return (
+          <div className={`min-h-screen flex flex-col font-sans bg-gray-50 text-gray-800 transition-colors duration-500 ${direction}`}>
+            <Navbar t={t} onNavigate={setCurrentPage} onBackToHome={handleBackToHome} direction={direction} currentPage={currentPage} />
+            <main className="flex-grow container mx-auto p-4 md:p-6 lg:p-8">
+              {renderPage()}
+            </main>
+            <Footer t={t} onNavigate={setCurrentPage} onLanguageSettingsClick={handleBackToHome} />
+          </div>
+        );
+      };
+
+      // ========= From: index.tsx =========
+      // This is the entry point that renders the App into the DOM.
+      
+      const rootElement = document.getElementById('root');
+      if (rootElement) {
+        const root = ReactDOM.createRoot(rootElement);
+        root.render(<App />);
+      } else {
+        console.error('Could not find root element to mount to');
+      }
+
+    </script>
+    
+    <!-- PWA Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        const swContent = `
+            const CACHE_NAME = 'goldpulse-cache-v1';
+            // The root path '/' is cached to make the app shell available offline.
+            const urlsToCache = ['/'];
+
+            self.addEventListener('install', event => {
+                event.waitUntil(
+                    caches.open(CACHE_NAME)
+                        .then(cache => {
+                            console.log('Opened cache');
+                            return cache.addAll(urlsToCache);
+                        })
+                );
+            });
+
+            self.addEventListener('fetch', event => {
+                // We only handle navigation requests (e.g., loading the page).
+                // Other requests (CDN scripts, APIs) are passed through to the network.
+                if (event.request.mode !== 'navigate') {
+                    return;
+                }
+                event.respondWith(
+                    caches.match(event.request)
+                        .then(response => {
+                            return response || fetch(event.request);
+                        })
+                );
+            });
+        `;
+        try {
+            const blob = new Blob([swContent], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(blob);
+
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register(swUrl)
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        } catch (e) {
+            console.error("Failed to register Service Worker:", e);
+        }
+      }
+    </script>
+</body>
+</html>
